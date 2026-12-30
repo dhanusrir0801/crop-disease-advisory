@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card mx-auto narrow"><div class="card-body p-4">
+  <h3 class="text-center">{{ tr("Detect Crop Disease") }}</h3>
+  {% if not model_ready %}<div class="alert alert-warning">{{ tr('The AI model is not added yet. See README, step "AI model".') }}</div>{% endif %}
+  {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+  <form method="post" action="/detect" enctype="multipart/form-data">
+    <div class="mb-3"><label class="form-label">{{ tr("Crop") }}</label>
+      <select class="form-select" name="crop">{% for c in crops %}<option value="{{ c }}">{{ tr(c) }}</option>{% endfor %}</select></div>
+    <div class="mb-3"><label class="form-label">{{ tr("Leaf photo (JPG or PNG)") }}</label>
+      <input class="form-control" type="file" name="photo" accept="image/png,image/jpeg" capture="environment" required id="photo"></div>
+    <img id="preview" class="img-fluid rounded mb-3 d-none" alt="preview">
+    <button class="btn btn-success w-100">{{ tr("Detect") }}</button>
+  </form>
+</div></div>
+<script>
+document.getElementById("photo").addEventListener("change", e => {
+  const f = e.target.files[0], img = document.getElementById("preview");
+  if (f) { img.src = URL.createObjectURL(f); img.classList.remove("d-none"); }
+});
+</script>
+{% endblock %}

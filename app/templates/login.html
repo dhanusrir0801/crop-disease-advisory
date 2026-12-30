@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card mx-auto narrow"><div class="card-body p-4">
+  <h3 class="text-center">{{ tr("Login") }}</h3>
+  {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+  <form method="post" action="/login">
+    <div class="mb-3"><label class="form-label">{{ tr("Email") }}</label><input class="form-control" type="email" name="email" required></div>
+    <div class="mb-3"><label class="form-label">{{ tr("Password") }}</label><input class="form-control" type="password" name="password" required></div>
+    <button class="btn btn-success w-100">{{ tr("Login") }}</button>
+  </form>
+  <p class="text-center mt-3 mb-0">{{ tr("New farmer?") }} <a href="/register">{{ tr("Register") }}</a></p>
+</div></div>
+{% endblock %}

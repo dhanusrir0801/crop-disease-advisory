@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>{{ tr("Weather") }}</h3>
+<form class="row g-2 mb-3" method="get" action="/weather">
+  <div class="col-sm-6 col-md-4"><input class="form-control" name="place" value="{{ place }}" placeholder="Coimbatore"></div>
+  <div class="col-auto"><button class="btn btn-success">{{ tr("Show weather") }}</button></div>
+</form>
+{% if message %}<div class="alert alert-warning">{{ message }}</div>{% endif %}
+{% if w %}
+  <h5>{{ w.place }}</h5>
+  {% for a in alerts %}<div class="alert alert-danger py-2">⚠ {{ tr(a) }}</div>{% endfor %}
+  <div class="row g-3 mb-3 text-center">
+    <div class="col-4"><div class="card p-3"><div class="text-muted small">{{ tr("Temperature") }}</div><h4>{{ w.current.temperature_2m }} °C</h4></div></div>
+    <div class="col-4"><div class="card p-3"><div class="text-muted small">{{ tr("Humidity") }}</div><h4>{{ w.current.relative_humidity_2m }} %</h4></div></div>
+    <div class="col-4"><div class="card p-3"><div class="text-muted small">{{ tr("Rain now") }}</div><h4>{{ w.current.precipitation }} mm</h4></div></div>
+  </div>
+  <h5>{{ tr("5-day forecast") }}</h5>
+  <div class="table-responsive"><table class="table table-striped bg-white">
+    <thead class="table-success"><tr><th>{{ tr("Date") }}</th><th>{{ tr("Max") }}</th><th>{{ tr("Min") }}</th><th>{{ tr("Rain") }}</th><th>{{ tr("Rain chance") }}</th></tr></thead>
+    <tbody>{% for d in w.days %}<tr><td>{{ d.date }}</td><td>{{ d.tmax }} °C</td><td>{{ d.tmin }} °C</td><td>{{ d.rain }} mm</td><td>{{ d.prob }}%</td></tr>{% endfor %}</tbody>
+  </table></div>
+  <h5>{{ tr("Guidance for Tomato") }}</h5>
+  <ul>{% for t in tips %}<li>{{ tr(t) }}</li>{% endfor %}</ul>
+  <p class="small text-muted">{{ tr("These are simple guidance rules, not official warnings. For official weather warnings, check the India Meteorological Department (IMD).") }}</p>
+{% endif %}
+{% endblock %}

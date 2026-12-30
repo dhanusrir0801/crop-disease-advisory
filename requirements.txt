@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+jinja2
+python-multipart
+itsdangerous
+pillow
+numpy
+# tensorflow   <- install later, only when you add your trained model (see README)

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>{{ tr("Crop Health History") }}</h3>
+{% if rows %}
+<div class="table-responsive"><table class="table table-striped bg-white align-middle">
+  <thead class="table-success"><tr><th>{{ tr("Photo") }}</th><th>{{ tr("Date") }}</th><th>{{ tr("Crop") }}</th><th>{{ tr("Result") }}</th><th>{{ tr("Confidence") }}</th></tr></thead>
+  <tbody>{% for r in rows %}
+    <tr>
+      <td><img src="/uploads/{{ r.image_file }}" class="thumb" alt="leaf"></td>
+      <td class="text-nowrap">{{ r.created_at | ist }}</td>
+      <td>{{ tr(r.crop) }}</td>
+      <td>{{ tr("Inconclusive") if r.status == "inconclusive" else info(r.label).name }}</td>
+      <td>{{ r.confidence }}%</td>
+    </tr>{% endfor %}
+  </tbody></table></div>
+{% else %}<div class="alert alert-light border">{{ tr("No records yet.") }} <a href="/detect">{{ tr("Detect disease") }}</a></div>{% endif %}
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-md-5"><img src="/uploads/{{ rec.image_file }}" class="img-fluid rounded shadow-sm" alt="leaf"></div>
+  <div class="col-md-7">
+    <table class="table table-sm w-auto">
+      <tr><th>{{ tr("Crop") }}</th><td>{{ tr(rec.crop) }}</td></tr>
+      <tr><th>{{ tr("Prediction") }}</th><td>{% if rec.status == "inconclusive" %}{{ tr("Inconclusive") }}{% else %}{{ d.name }}{% endif %}</td></tr>
+      <tr><th>{{ tr("Confidence") }}</th><td>{{ rec.confidence }}%</td></tr>
+      <tr><th>{{ tr("Status") }}</th><td>
+        {% if rec.status == "healthy" %}<span class="badge bg-success">{{ tr("Healthy") }}</span>
+        {% elif rec.status == "detected" %}<span class="badge bg-danger">{{ tr("Potential disease detected") }}</span>
+        {% else %}<span class="badge bg-secondary">{{ tr("Inconclusive") }}</span>{% endif %}</td></tr>
+    </table>
+    {% if rec.status == "inconclusive" %}
+      <div class="alert alert-secondary">{{ tr("The model is not sure about this photo (closest match: {name}). Please take another clear photo of one leaf in good light, or ask an agriculture officer.").format(name=d.name) }}</div>
+    {% else %}
+      <h5>{{ tr("Symptoms") }}</h5><p>{{ d.symptoms }}</p>
+      <h5>{{ tr("Possible causes") }}</h5><p>{{ d.causes }}</p>
+      <h5>{{ tr("Prevention") }}</h5><ul>{% for p in d.prevention %}<li>{{ p }}</li>{% endfor %}</ul>
+      <h5>{{ tr("Guidance") }}</h5><ul>{% for g in d.guidance %}<li>{{ g }}</li>{% endfor %}</ul>
+    {% endif %}
+    <p class="small text-muted">{{ tr("This is AI guidance, not a final diagnosis. Please confirm with your agriculture officer or TNAU before using any treatment.") }}</p>
+    <a href="/detect" class="btn btn-success">{{ tr("New detection") }}</a> <a href="/history" class="btn btn-outline-success">{{ tr("History") }}</a>
+  </div>
+</div>
+{% endblock %}

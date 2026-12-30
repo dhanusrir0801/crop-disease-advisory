@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card mx-auto narrow"><div class="card-body p-4">
+  <h3 class="text-center">{{ tr("Farmer Registration") }}</h3>
+  {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+  <form method="post" action="/register">
+    <div class="mb-2"><label class="form-label">{{ tr("Name") }}</label><input class="form-control" name="name" required></div>
+    <div class="mb-2"><label class="form-label">{{ tr("Mobile number") }}</label><input class="form-control" name="mobile" inputmode="numeric" maxlength="10" required></div>
+    <div class="mb-2"><label class="form-label">{{ tr("Email") }}</label><input class="form-control" type="email" name="email" required></div>
+    <div class="mb-2"><label class="form-label">{{ tr("Password (min 6 characters)") }}</label><input class="form-control" type="password" name="password" minlength="6" required></div>
+    <div class="row">
+      <div class="col mb-2"><label class="form-label">{{ tr("Village") }}</label><input class="form-control" name="village"></div>
+      <div class="col mb-2"><label class="form-label">{{ tr("District") }}</label><input class="form-control" name="district"></div>
+    </div>
+    <div class="mb-3"><label class="form-label">{{ tr("Preferred language") }}</label>
+      <select class="form-select" name="language"><option value="English">English</option><option value="Tamil" {{ 'selected' if lang == 'ta' }}>தமிழ்</option></select></div>
+    <button class="btn btn-success w-100">{{ tr("Register") }}</button>
+  </form>
+  <p class="text-center mt-3 mb-0">{{ tr("Already registered?") }} <a href="/login">{{ tr("Login") }}</a></p>
+</div></div>
+{% endblock %}

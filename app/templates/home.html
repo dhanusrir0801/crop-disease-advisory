@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center py-5">
+  <h1 class="display-5 fw-bold">{{ tr("Find crop diseases early") }}</h1>
+  <p class="lead">{{ tr("Upload a photo of a leaf. Our AI model suggests the possible disease and shows simple guidance.") }}</p>
+  {% if user %}<a href="/detect" class="btn btn-success btn-lg">{{ tr("Detect disease") }}</a>
+  {% else %}<a href="/register" class="btn btn-success btn-lg">{{ tr("Get started") }}</a>
+  <a href="/login" class="btn btn-outline-success btn-lg">{{ tr("Login") }}</a>{% endif %}
+</div>
+<div class="row g-3 text-center">
+  <div class="col-md-4"><div class="card p-3 h-100"><h5>{{ tr("1. Upload") }}</h5><p>{{ tr("Select your crop and upload a clear leaf photo.") }}</p></div></div>
+  <div class="col-md-4"><div class="card p-3 h-100"><h5>{{ tr("2. Detect") }}</h5><p>{{ tr("The AI model shows the possible disease and confidence.") }}</p></div></div>
+  <div class="col-md-4"><div class="card p-3 h-100"><h5>{{ tr("3. Learn") }}</h5><p>{{ tr("Read symptoms, prevention and guidance. Records are saved in your history.") }}</p></div></div>
+</div>
+{% endblock %}

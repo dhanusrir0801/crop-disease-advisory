@@ -1,0 +1,8 @@
+.navbar { background: #173d17; }
+body { background: #f3f8f1; min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+footer { background: #173d17; color: #fff; }
+.narrow { max-width: 480px; }
+.thumb { width: 70px; height: 70px; object-fit: cover; border-radius: 6px; }
+.lang-switch a { color: rgba(255,255,255,.6); text-decoration: none; }
+.lang-switch a.active-lang { color: #fff; font-weight: 700; }
